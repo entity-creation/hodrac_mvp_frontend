@@ -34,6 +34,10 @@ export const STATIC_PAGE_META = {
     title: "Travel guides and local tips",
     description: "Where to go, what to do and how to plan it: travel guides, city tips and itinerary ideas from Hodrac.",
   },
+  "/events": {
+    title: "Events and things to do",
+    description: "Concerts, festivals, food and nightlife coming up in Lagos and beyond, with dates, prices and where to get tickets.",
+  },
   "/terms": {
     title: "Terms of Service",
     description: "The terms for using Hodrac, operated by Ionva Limited.",

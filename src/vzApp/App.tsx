@@ -75,6 +75,10 @@ const SharedWishlistPage = lazy(() => import("../pages/v2Pages/shared/SharedWish
 const BlogListPage = lazy(() => import("../pages/v2Pages/blog/BlogListPage"));
 const BlogPostPage = lazy(() => import("../pages/v2Pages/blog/BlogPostPage"));
 
+// Events
+const EventsListPage = lazy(() => import("../pages/v2Pages/events/EventsListPage"));
+const EventPage      = lazy(() => import("../pages/v2Pages/events/EventPage"));
+
 // Business & info
 const PartnersPage  = lazy(() => import("../pages/v2Pages/partners/PartnersPage"));
 const ContactUsPage = lazy(() => import("../pages/contact_us_page"));
@@ -192,6 +196,10 @@ export default function App() {
             <Route path="/blog"           element={<BlogListPage />} />
             <Route path="/blog/tag/:tag"  element={<BlogListPage />} />
             <Route path="/blog/:slug"     element={<BlogPostPage />} />
+
+            {/* Events: pages set their own meta */}
+            <Route path="/events"         element={<EventsListPage />} />
+            <Route path="/events/:slug"   element={<EventPage />} />
 
             {/* Business & info */}
             <Route path="/partners"   element={<><PageMeta {...STATIC_PAGE_META["/partners"]} /><PartnersPage /></>} />

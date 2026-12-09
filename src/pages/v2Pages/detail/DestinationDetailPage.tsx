@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useParams, useNavigate } from "react-router-dom";
+import { Link, useParams, useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import { ArrowLeft, Clock, UsersRound, PlusCircle } from "lucide-react";
 import { useDestinationDetail, useSavedContent } from "../../../hooks/v2Hooks/useData";
@@ -13,8 +13,10 @@ import { WishlistCardComponent } from "../../../components/v2Components/cards/Ca
 import { PartnerBadge, PartnerBookingButton } from "../../../components/v2Components/partner/Partner";
 import TripsForPlace from "../../../components/v2Components/tripPost/TripsForPlace";
 import { RelatedPosts } from "../../../components/v2Components/blog/BlogCards";
+import EventCard from "../../../components/v2Components/events/EventCard";
+import { cardFromSummary } from "../../../utils/v2Utils/eventFormat";
 import { wishlistsApi } from "../../../dataStore/v2Api/client";
-import { createTripForPlacePath, destinationPath } from "../../../utils/v2Utils/routes";
+import { ROUTES, createTripForPlacePath, destinationPath } from "../../../utils/v2Utils/routes";
 import { metaDescription, useCanonicalRedirect, usePageMeta } from "../../../utils/v2Utils/seo";
 import { destinationFallbackDescription } from "../../../utils/v2Utils/pageMeta";
 import type { WishlistCard } from "../../../types";
@@ -267,6 +269,19 @@ export default function DestinationDetailPage() {
 
           {/* Who's going */}
           <TripsForPlace destinationId={dest.destinationId} placeName={dest.destinationName} />
+
+          {/* Events here (the compact upcomingEvents list) */}
+          {(dest.upcomingEvents?.length ?? 0) > 0 && (
+            <div>
+              <div className="flex items-end justify-between gap-4">
+                <SectionTitle>Upcoming events</SectionTitle>
+                <Link to={ROUTES.PUBLIC.EVENTS} className="text-sm text-ink-soft hover:text-ink mb-5 whitespace-nowrap">All events</Link>
+              </div>
+              <div className="grid gap-3">
+                {dest.upcomingEvents!.map(e => <EventCard key={e.id} event={cardFromSummary(e, dest.destinationName)} layout="row" />)}
+              </div>
+            </div>
+          )}
 
           {/* Blog posts about this place */}
           <RelatedPosts posts={dest.relatedPosts} />

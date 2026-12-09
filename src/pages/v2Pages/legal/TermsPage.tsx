@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { ROUTES } from "../../../utils/v2Utils/routes";
 import LegalLayout, { List, Mail, Term, type LegalSection } from "./LegalLayout";
 
-const UPDATED = "30 October 2026";
+const UPDATED = "9 December 2026";
 
 const sections: LegalSection[] = [
   {
@@ -50,13 +50,19 @@ const sections: LegalSection[] = [
       <List>
         <li>discover destinations and ready-made trip ideas ("wishlists") suited to you;</li>
         <li>save, create, edit and share your own wishlists and invite collaborators;</li>
-        <li>post trips and find other travellers to go with, and talk to them in trip threads;</li>
+        <li>post free trips and find other travellers to go with, and talk to them in trip chats;</li>
+        <li>
+          join paid group trips run by independent organisers ("hosts"), and pay for them through our payment partner,
+          Paystack ("hosted trips");
+        </li>
+        <li>read travel guides and find events;</li>
         <li>reach third-party travel providers ("Partners") through booking links.</li>
       </List>
       <p>
-        <Term>Hodrac is not a travel agent, tour operator or booking platform.</Term> We do not sell, arrange or
-        provide flights, accommodation, tours or other travel services, and we are not a party to any agreement you make
-        with a Partner or with another user.
+        <Term>Hodrac is not a travel agent or tour operator.</Term> We do not sell, arrange or provide flights,
+        accommodation, tours or other travel services. Hosted trips are organised and run by their hosts, not by Ionva.
+        We provide the platform that lets hosts list trips and take payments, but we are not a party to the agreement for
+        the trip itself, or to any agreement you make with a Partner or with another user.
       </p>
       <p>
         Itineraries, prices, costs and other information on Hodrac are for inspiration and planning only. They may be
@@ -105,13 +111,14 @@ const sections: LegalSection[] = [
     title: "Travelling with other people",
     body: <>
       <p>
-        Hodrac lets you post trips, ask to join other people's trips and message other travellers. Please read this
-        section carefully.
+        Hodrac lets you post trips, ask to join other people's trips (including hosted trips) and message other
+        travellers. Please read this section carefully.
       </p>
       <List>
         <li>
-          <Term>We do not vet, background-check or verify users.</Term> We cannot confirm anyone's identity, intentions,
-          or the accuracy of what they post.
+          <Term>We do not vet, background-check or verify travellers.</Term> We cannot confirm anyone's identity,
+          intentions, or the accuracy of what they post. Hosts can apply to be verified (see "Hosted trips"), but other
+          users are not checked.
         </li>
         <li>
           Any arrangement to meet, share costs or travel together is solely between you and the other users. You are
@@ -133,6 +140,130 @@ const sections: LegalSection[] = [
     </>,
   },
   {
+    id: "hosted-trips",
+    title: "Hosted trips: booking and paying",
+    body: <>
+      <p>This section applies when you ask to join and pay for a hosted trip.</p>
+      <List>
+        <li>
+          <Term>The host runs the trip.</Term> Your agreement for the trip is with the host. The host is responsible for
+          delivering it as described, and for its itinerary, safety, changes and cancellations.
+        </li>
+        <li>
+          <Term>The host's terms.</Term> Each hosted trip has the host's own refund and dropout terms. You must read and
+          accept them before you pay. If the host changes them, you will be asked to accept the new version before your
+          next payment. We keep a record of the version you accepted and when.
+        </li>
+        <li>
+          <Term>Requests and seat holds.</Term> The host decides whether to approve your request. Once approved, your seat
+          is held for a limited time (usually 48 hours, as shown on the trip). If you don't pay the deposit in that time,
+          the hold expires and the seat may go to someone else.
+        </li>
+        <li>
+          <Term>Payments.</Term> You pay through Paystack, on Paystack's own page. Each payment is split by Paystack: the
+          host's share goes straight to the host's bank account and Hodrac's fee comes to us. Hodrac never holds your
+          money. Paystack's own terms also apply to your payment.
+        </li>
+        <li>
+          <Term>Hodrac's fee.</Term> We charge a fee of 2.5% of each payment, unless it is waived for that trip. The host
+          decides whether you pay it on top of the seat price or the host pays it. Any fee you pay is shown before you pay.
+          Hodrac's fee is not refundable.
+        </li>
+        <li>
+          <Term>Instalments.</Term> If the trip has a payment plan, you must pay each instalment by its due date. Some
+          hosts let you choose your own dates, which must be on or before the host's "everything paid by" date. We send
+          email reminders before each due date, but paying on time is your responsibility.
+        </li>
+        <li>
+          <Term>Missed payments.</Term> If an instalment is overdue, the host may remove you from the trip. Removal does
+          not automatically refund anything you have paid. Whether you get money back depends on the host's terms.
+        </li>
+        <li>
+          <Term>Refunds.</Term> Refunds are decided and paid by the host under their terms. Hodrac does not issue refunds
+          for trips. If you have a problem with a trip or a refund, contact the host first. If you can't resolve it, tell
+          us at <Mail /> and we will try to help, but we cannot force a host to pay. Please contact us before raising a
+          chargeback with your bank.
+        </li>
+        <li>
+          <Term>Payments made outside Hodrac.</Term> A host may record money you paid them directly, such as by bank
+          transfer or cash. We cannot confirm those payments and are not responsible for them.
+        </li>
+        <li>
+          <Term>Verified hosts.</Term> A "Verified" badge means Hodrac staff have reviewed information the host gave us,
+          such as an identity document, business registration or proof of past trips. It is not a guarantee of the host's
+          trips, conduct or finances.
+        </li>
+      </List>
+    </>,
+  },
+  {
+    id: "hosting",
+    title: "Hosting on Hodrac",
+    body: <>
+      <p>
+        This section applies if you set up a host profile. By doing so you agree to it, as well as to the rest of these
+        terms.
+      </p>
+      <List>
+        <li>
+          <Term>Verification.</Term> You must give us accurate information. You must be verified before travellers can pay
+          for your trips. We decide whether to verify you, and we may refuse, or remove your verification later, if we
+          have concerns.
+        </li>
+        <li>
+          <Term>Payouts.</Term> Payments are paid out to your bank account through a Paystack subaccount, and you must also
+          follow Paystack's terms. Paystack's processing fee is deducted from your share. Paystack may carry out its own
+          checks and may delay or refuse payouts. We ask for your Hodrac password before your payout account can be
+          changed.
+        </li>
+        <li>
+          <Term>Hodrac's fee.</Term> We charge 2.5% of each payment travellers make, unless we have agreed otherwise with you
+          in writing (for example the free first departure for founding hosts, or an Operator plan). You choose whether
+          travellers pay the fee on top of the seat price or you pay it from your share. The fee is not refunded when you
+          refund a traveller.
+        </li>
+        <li>
+          <Term>Your trips.</Term> You are responsible for delivering each trip as described and for everything about it,
+          including transport, accommodation, activities, safety, insurance and any licences or permits the law requires.
+          Describe your trips, prices and payment plans accurately.
+        </li>
+        <li>
+          <Term>Your terms and refunds.</Term> You must publish clear refund and dropout terms, follow them, and pay any
+          refunds due from your own funds. Changes to your terms apply to a traveller only once they have accepted them.
+        </li>
+        <li>
+          <Term>Removing travellers.</Term> You may remove a traveller only as Hodrac allows, for example when an
+          instalment is overdue, and you must give a reason. Any refund still follows your terms.
+        </li>
+        <li>
+          <Term>Disputes and chargebacks.</Term> You must respond to traveller complaints and payment disputes about your
+          trips. Where a chargeback or refund on your trip is charged to your share by Paystack, you bear it.
+        </li>
+        <li>
+          <Term>Traveller details.</Term> You will see the names, email addresses and phone numbers of people who ask to
+          join your trips. Use them only to run your trips, keep them secure, and follow data protection law. Do not add
+          travellers to marketing lists without their consent.
+        </li>
+        <li>
+          <Term>Suspension and closure.</Term> We may hide your trips, switch off your payouts, or close your host account if
+          you break these terms, if travellers complain, or if we suspect fraud. Travellers who have already paid keep
+          access to their trip details and receipts.
+        </li>
+      </List>
+    </>,
+  },
+  {
+    id: "events-guides",
+    title: "Events and travel guides",
+    body: <>
+      <p>
+        Event listings and travel guides are for information. Events are run by their organisers, not by Ionva. Dates,
+        times, prices and line-ups can change, so check with the organiser before you go. Tickets are sold by the
+        organiser or their ticketing site, on their terms.
+      </p>
+    </>,
+  },
+  {
     id: "content",
     title: "Your content",
     body: <>
@@ -144,10 +275,10 @@ const sections: LegalSection[] = [
         You give Ionva a worldwide, non-exclusive, royalty-free licence to host, store, copy, display, adapt (for example
         resize or format) and share your content as needed to run, improve and promote the Service. This licence ends
         when you delete the content or your account, except where your content has been shared with others (for example
-        messages already sent in a trip thread) or where we must keep it by law.
+        messages already sent in a trip chat) or where we must keep it by law.
       </p>
       <p>
-        Content you make visible to others, such as trip posts, messages in trip threads, and wishlists you share by link,
+        Content you make visible to others, such as trip posts, messages in trip chats, and wishlists you share by link,
         can be seen by those people. Anyone with a wishlist share link can view a read-only copy until you turn sharing off.
       </p>
       <p>You confirm that you have the right to post your content and that it does not break these terms or the law.</p>
@@ -168,6 +299,7 @@ const sections: LegalSection[] = [
           scrape, copy or harvest data from the Service, use bots or automated tools against it, or try to interfere
           with its security or operation;
         </li>
+        <li>list trips you don't intend to run, take payments under false pretences, or mislead travellers about a trip;</li>
         <li>use the Service to plan or carry out anything illegal.</li>
       </List>
       <p>
@@ -225,8 +357,8 @@ const sections: LegalSection[] = [
           data, opportunity or goodwill, arising from your use of the Service;
         </li>
         <li>
-          Ionva is not liable for the acts or omissions of Partners, other users or any third-party website you reach
-          through Hodrac;
+          Ionva is not liable for the acts or omissions of hosts, Partners, event organisers, other users, Paystack or
+          any third-party website you reach through Hodrac, including a host's failure to run a trip or pay a refund;
         </li>
         <li>
           our total liability to you for any claim relating to the Service is limited to the greater of the amount you
@@ -245,7 +377,8 @@ const sections: LegalSection[] = [
     body: <>
       <p>
         You agree to compensate Ionva for any claims, losses and reasonable costs (including legal fees) arising from your
-        content, your breach of these terms, or your dealings with other users or Partners, to the extent caused by you.
+        content, your breach of these terms, your trips if you are a host, or your dealings with other users or Partners,
+        to the extent caused by you.
       </p>
     </>,
   },
@@ -296,8 +429,8 @@ export default function TermsPage() {
       updated={UPDATED}
       intro={<p>
         These terms explain the rules for using Hodrac, what you can expect from us, and what we expect from you.
-        We've tried to keep them clear. The most important parts are about Partners (section 6) and travelling
-        with other people (section 7).
+        We've tried to keep them clear. The most important parts are about Partners, travelling with other people,
+        and booking or running hosted trips (sections 6 to 9).
       </p>}
       sections={sections}
     />

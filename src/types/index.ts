@@ -136,6 +136,7 @@ export interface DestinationDetail extends DestinationSummary {
   cities: string[];
   images: DestinationImage[];
   relatedPosts?: BlogPostSummary[]; // up to 3 blog posts
+  upcomingEvents?: EventSummary[];  // up to 5, soonest first
 }
 
 // ─── Wishlists ────────────────────────────────────────────────────────────────
@@ -390,6 +391,7 @@ export interface WishlistFilters {
 
 import type { FeeMode, InstalmentDatesMode, InterestPaymentStatus, Kobo, MyNextPayment, TripHost, TripInstalment } from "./host";
 import type { BlogPostSummary } from "./blog";
+import type { EventSummary } from "./events";
 
 export type TripPostStatus = "Open" | "Closed" | "Cancelled";
 

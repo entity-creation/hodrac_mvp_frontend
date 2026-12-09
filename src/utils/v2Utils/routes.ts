@@ -17,6 +17,7 @@ export const ROUTES = {
         TERMS: "/terms",
         PRIVACY: "/privacy",
         BLOG: "/blog",
+        EVENTS: "/events",
     },
     AUTH: {
         SAVED: "/saved",
@@ -49,6 +50,9 @@ export const receiptPath = (reference: string) => `/payments/${encodeURIComponen
 // tag pages live one level deeper so they can't clash with a post.
 export const blogPath = (slug: string) => `/blog/${slug}`;
 export const blogTagPath = (key: string) => `/blog/tag/${encodeURIComponent(key)}`;
+
+// Events: /events/<slug>. A finished event's page still loads.
+export const eventPath = (slug: string) => `/events/${slug}`;
 
 // Deep links used across the app.
 // Canonical detail URLs: always include the slug so each item has one URL.

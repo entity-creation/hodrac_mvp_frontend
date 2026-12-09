@@ -16,6 +16,7 @@ export const STATIC_ROUTES = [
   "/about",
   "/contact-us",
   "/blog",
+  "/events",
   "/terms",
   "/privacy",
 ];

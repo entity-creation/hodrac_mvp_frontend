@@ -22,9 +22,11 @@ import remarkGfm from "remark-gfm";
 import {
   API_BASE_URL, SITE_URL, STATIC_ROUTES, escapeXml as esc, fetchAll, getJson, mapLimit, sitemapXml,
 } from "./backend";
-import { blogPath, blogTagPath, destinationPath, wishlistPath } from "../src/utils/v2Utils/routes";
+import { blogPath, blogTagPath, destinationPath, eventPath, wishlistPath } from "../src/utils/v2Utils/routes";
 import { stripBlogMarkers } from "../src/utils/v2Utils/blogMarkdown";
+import { eventPrice, eventWhen, timeZoneLabel } from "../src/utils/v2Utils/eventFormat";
 import type { BlogPaged, BlogPost, BlogPostSummary, BlogSitemapEntry, BlogTagCount } from "../src/types/blog";
+import type { EventDto } from "../src/types/events";
 import {
   DEFAULT_DESCRIPTION, STATIC_PAGE_META, destinationFallbackDescription, fullTitle, type StaticPagePath,
 } from "../src/utils/v2Utils/pageMeta";
@@ -206,7 +208,7 @@ function blogPostPage(p: BlogPost): Page {
   const linked = [
     ...p.wishlists.map(w => link(wishlistPath(w.id, w.name), w.name)),
     ...p.destinations.map(d => link(destinationPath(d.id, d.name), d.name)),
-    ...p.events.map(e => esc(`${e.name}, ${e.city}`)),
+    ...p.events.map(e => link(eventPath(e.slug), `${e.name}, ${e.city}`)),
   ];
   return {
     route: blogPath(p.slug),
@@ -271,6 +273,83 @@ async function blogPages(): Promise<Page[]> {
     { ...blogListPage("/blog", meta.title, meta.description, byDate, tags), lastmod: byDate[0]?.updatedAt },
     ...tagPages,
     ...posts.map(blogPostPage),
+  ];
+}
+
+// ─── Events ───────────────────────────────────────────────────────────────────
+
+const httpUrl = (u: string | null | undefined) => (u && /^https?:\/\//i.test(u.trim()) ? u.trim() : undefined);
+
+function eventPage(e: EventDto): Page {
+  const when = eventWhen(e, "long");
+  const venue = e.venue.name || e.venue.destinationName;
+  const image = e.imageUrl || e.venue.imageUrl;
+  const url = SITE_URL + eventPath(e.slug);
+  const ticketUrl = httpUrl(e.ticketUrl);
+  return {
+    route: eventPath(e.slug),
+    title: fullTitle(`${e.name}, ${e.city.name}`),
+    description: `${when.date} at ${venue ?? e.city.name}. ${e.description}`,
+    image,
+    jsonLd: {
+      "@context": "https://schema.org",
+      "@type": "Event",
+      name: e.name,
+      description: clip(e.description, 300),
+      startDate: e.startsAt,
+      endDate: e.endsAt || undefined,
+      eventStatus: "https://schema.org/EventScheduled",
+      eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+      image: image || undefined,
+      url,
+      isAccessibleForFree: e.isFree || undefined,
+      location: {
+        "@type": "Place",
+        name: venue || e.city.name,
+        address: { "@type": "PostalAddress", streetAddress: e.venue.address || undefined, addressLocality: e.city.name },
+      },
+      organizer: e.organiser ? { "@type": "Organization", name: e.organiser, url: httpUrl(e.websiteUrl) } : undefined,
+      offers: ticketUrl || e.isFree || e.priceMinKobo != null
+        ? {
+            "@type": "Offer",
+            url: ticketUrl || url,
+            price: e.isFree ? 0 : e.priceMinKobo != null ? e.priceMinKobo / 100 : undefined,
+            priceCurrency: e.currency || "NGN",
+          }
+        : undefined,
+    },
+    body:
+      `<article><h1>${esc(e.name)}</h1>` +
+      (e.organiser ? para(`By ${e.organiser}`) : "") +
+      para(`${when.date}${when.time ? `, ${when.time}` : ""} (${timeZoneLabel(e.timeZone)})`) +
+      `<p>${e.venue.destinationId
+        ? link(destinationPath(e.venue.destinationId, e.venue.destinationName), venue ?? e.city.name)
+        : esc(venue ?? "")}${e.venue.address ? `, ${esc(e.venue.address)}` : ""}, ${esc(e.city.name)}</p>` +
+      para(eventPrice(e)) + para(e.priceNote) +
+      para(e.description) +
+      (ticketUrl ? `<p>${link(ticketUrl, "Tickets")}</p>` : "") +
+      `</article>`,
+  };
+}
+
+async function eventPages(): Promise<Page[]> {
+  let events: EventDto[];
+  try {
+    events = await fetchAll<EventDto>("/api/events", 50);
+  } catch (err) {
+    console.warn(`  skipped events: ${(err as Error).message}`);
+    return [];
+  }
+  const meta = STATIC_PAGE_META["/events"];
+  return [
+    {
+      route: "/events",
+      title: fullTitle(meta.title),
+      description: meta.description,
+      body: `<h1>${esc(meta.title)}</h1>` + para(meta.description) +
+        list(events.map(e => `${link(eventPath(e.slug), e.name)} — ${esc(eventWhen(e).date)}, ${esc(e.city.name)}`)),
+    },
+    ...events.map(eventPage),
   ];
 }
 
@@ -346,6 +425,9 @@ async function main() {
   // Blog (skipped quietly if the blog API isn't there yet).
   const blog = await blogPages();
   pages.push(...blog);
+  // Upcoming events only; a finished event's page still works in the app.
+  const events = await eventPages();
+  pages.push(...events);
 
   for (const page of pages) write(page.route, render(template, page));
 
@@ -356,7 +438,8 @@ async function main() {
 
   console.log(
     `Prerendered ${pages.length} pages (${wishlists.length} wishlists, ${destinations.length} destinations, ` +
-    `${blog.filter(p => p.route.split("/").length === 3 && !p.route.startsWith("/blog/tag")).length} blog posts); ` +
+    `${blog.filter(p => p.route.split("/").length === 3 && !p.route.startsWith("/blog/tag")).length} blog posts, ` +
+    `${Math.max(0, events.length - 1)} events); ` +
     `sitemap has ${routes.length} URLs.`
   );
 }

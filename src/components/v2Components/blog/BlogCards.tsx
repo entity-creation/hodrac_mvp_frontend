@@ -1,8 +1,10 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, CalendarDays, Clock, MapPin } from "lucide-react";
+import { ArrowRight, Clock, MapPin } from "lucide-react";
 import { useCurrency } from "../../../hooks/v2Hooks/useCurrency";
 import { blogPath, destinationPath, wishlistPath } from "../../../utils/v2Utils/routes";
-import { fmtEventTime, fmtPostDate } from "../../../utils/v2Utils/blogFormat";
+import { fmtPostDate } from "../../../utils/v2Utils/blogFormat";
+import { cardFromBlogEvent } from "../../../utils/v2Utils/eventFormat";
+import EventCard from "../events/EventCard";
 import type {
   BlogDestinationCard, BlogEventCard, BlogPostSummary, BlogWishlistCard,
 } from "../../../types/blog";
@@ -96,24 +98,10 @@ export function WishlistCardInline({ w }: { w: BlogWishlistCard }) {
   );
 }
 
-// Hodrac has no event pages yet, so event cards are information only.
+// {{event:slug}} embeds and a post's linked events: the shared event card,
+// linking to the event page.
 export function EventCardInline({ e }: { e: BlogEventCard }) {
-  return (
-    <div className={`${cardShell} hover:border-line`}>
-      {e.imageUrl ? <Img src={e.imageUrl} alt="" loading="lazy" className={thumb} /> : <div className={thumb} />}
-      <div className="min-w-0 py-1">
-        <p className="text-[11px] uppercase tracking-[0.15em] text-ink-muted">Event{e.isFree ? " · Free" : ""}</p>
-        <p className="text-lg text-ink leading-snug">{e.name}</p>
-        <p className="text-xs text-ink-soft flex items-center gap-1 mt-1">
-          <CalendarDays className="w-3 h-3 shrink-0" /> {fmtEventTime(e.startsAt, e.timeZone)}
-          {e.endsAt && <> – {fmtEventTime(e.endsAt, e.timeZone)}</>}
-        </p>
-        <p className="text-xs text-ink-muted flex items-center gap-1 mt-0.5">
-          <MapPin className="w-3 h-3" /> {[e.venueName, e.city].filter(Boolean).join(", ")}
-        </p>
-      </div>
-    </div>
-  );
+  return <EventCard event={cardFromBlogEvent(e)} layout="row" />;
 }
 
 export function ReadingTime({ minutes }: { minutes: number }) {
